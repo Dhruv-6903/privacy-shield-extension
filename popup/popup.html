@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Shield</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <span class="shield-icon">🛡️</span>
+      <span class="brand-title">Privacy Shield</span>
+    </div>
+    <label class="toggle-switch" title="Enable / Disable extension">
+      <input type="checkbox" id="masterToggle" />
+      <span class="slider"></span>
+    </label>
+  </header>
+
+  <!-- Stats Card -->
+  <div class="stats-card">
+    <div class="stat-main">
+      <div id="tabCount" class="big-number">0</div>
+      <div class="stat-label">Blocked this page</div>
+    </div>
+    <div class="stat-secondary">
+      <div class="mini-stat">
+        <span id="totalAll" class="mini-value">0</span>
+        <span class="mini-label">All-time</span>
+      </div>
+      <div class="mini-stat">
+        <span id="todayCount" class="mini-value">0</span>
+        <span class="mini-label">Today</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Category Breakdown -->
+  <div class="section-title">Category Breakdown</div>
+  <div class="category-grid" id="categoryGrid">
+    <div class="category-item">
+      <span class="dot dot-analytics"></span>
+      <span class="cat-name">Analytics</span>
+      <span class="cat-count" id="cat-analytics">0</span>
+    </div>
+    <div class="category-item">
+      <span class="dot dot-advertising"></span>
+      <span class="cat-name">Advertising</span>
+      <span class="cat-count" id="cat-advertising">0</span>
+    </div>
+    <div class="category-item">
+      <span class="dot dot-social"></span>
+      <span class="cat-name">Social</span>
+      <span class="cat-count" id="cat-social">0</span>
+    </div>
+    <div class="category-item">
+      <span class="dot dot-fingerprinting"></span>
+      <span class="cat-name">Fingerprint</span>
+      <span class="cat-count" id="cat-fingerprinting">0</span>
+    </div>
+    <div class="category-item">
+      <span class="dot dot-cryptomining"></span>
+      <span class="cat-name">Cryptomining</span>
+      <span class="cat-count" id="cat-cryptomining">0</span>
+    </div>
+  </div>
+
+  <!-- Recent Trackers -->
+  <div class="section-title">Recent Blocked</div>
+  <div class="tracker-list" id="trackerList">
+    <div class="empty-msg">No trackers blocked yet on this page.</div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <button class="btn btn-primary" id="btnDashboard">📊 Analytics Dashboard</button>
+    <button class="btn btn-secondary" id="btnOptions">⚙️ Whitelist / Blacklist</button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>v1.0.0</span>
+    <a href="#" id="authLink">🔑 Account</a>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

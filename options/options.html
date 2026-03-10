@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Shield – Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page-header">
+    <span class="logo">🛡️</span>
+    <h1>Privacy Shield <span class="subtitle">Settings</span></h1>
+  </div>
+
+  <div class="container">
+    <!-- Whitelist -->
+    <section class="card">
+      <h2 class="card-title green">✅ Whitelist</h2>
+      <p class="card-desc">Domains on this list will <strong>never</strong> be blocked.</p>
+      <div class="input-row">
+        <input type="text" id="whitelistInput" class="domain-input" placeholder="example.com" />
+        <button class="btn btn-green" id="btnAddWhitelist">Add</button>
+      </div>
+      <ul class="domain-list" id="whitelistItems"></ul>
+    </section>
+
+    <!-- Blacklist -->
+    <section class="card">
+      <h2 class="card-title red">🚫 Blacklist</h2>
+      <p class="card-desc">Domains on this list will <strong>always</strong> be blocked.</p>
+      <div class="input-row">
+        <input type="text" id="blacklistInput" class="domain-input" placeholder="tracker.example.com" />
+        <button class="btn btn-red" id="btnAddBlacklist">Add</button>
+      </div>
+      <ul class="domain-list" id="blacklistItems"></ul>
+    </section>
+
+    <!-- Import / Export -->
+    <section class="card">
+      <h2 class="card-title">📦 Import / Export</h2>
+      <div class="io-buttons">
+        <button class="btn btn-outline" id="btnExport">💾 Export Lists</button>
+        <label class="btn btn-outline" id="btnImportLabel">
+          📂 Import Lists
+          <input type="file" id="importFile" accept=".json" style="display:none" />
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <!-- Status message -->
+  <div class="status-msg hidden" id="statusMsg"></div>
+
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Shield – Download &amp; Install</title>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      background: #0b0b18;
+      color: #dde1f0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    a { color: #00d4ff; text-decoration: none; }
+    a:hover { color: #7b2ff7; }
+
+    /* ── Utility ── */
+    .gradient-text {
+      background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section { max-width: 1000px; margin: 0 auto; padding: 60px 24px; }
+    .divider { border: none; border-top: 1px solid #1e1e3a; margin: 0; }
+
+    /* ── Hero ── */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero-icon { font-size: 72px; display: block; margin-bottom: 16px; }
+    .hero h1 { font-size: 42px; font-weight: 800; margin-bottom: 16px; }
+    .hero p { font-size: 16px; color: #9a9ac0; max-width: 540px; margin: 0 auto 36px; }
+    .hero-badge {
+      display: inline-block;
+      background: #1e1e3a;
+      border: 1px solid #3a3a6a;
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 32px;
+    }
+
+    /* ── Download Grid ── */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    .browser-card {
+      background: #0f0f22;
+      border: 1px solid #1e1e3a;
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .browser-card:hover { border-color: #7b2ff7; transform: translateY(-2px); }
+    .browser-icon { font-size: 44px; margin-bottom: 10px; }
+    .browser-name { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .browser-compat { font-size: 11px; color: #6bcb77; margin-bottom: 18px; }
+    .btn-download {
+      display: inline-block;
+      padding: 9px 22px;
+      background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+      color: #fff;
+      font-weight: 600;
+      font-size: 13px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-download:hover { opacity: 0.87; }
+
+    /* ── Steps ── */
+    .steps-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+    .step-list { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 18px; }
+    .step-item { counter-increment: step; display: flex; gap: 16px; align-items: flex-start; }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #00d4ff, #7b2ff7);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; color: #fff; flex-shrink: 0;
+    }
+    .step-body strong { font-size: 14px; color: #fff; display: block; margin-bottom: 2px; }
+    .step-body p { font-size: 13px; color: #888; }
+    .step-body code {
+      background: #1a1a35;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #00d4ff;
+    }
+
+    /* ── Features ── */
+    .features-title { font-size: 28px; font-weight: 700; margin-bottom: 32px; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .feature-card {
+      background: #0f0f22;
+      border: 1px solid #1e1e3a;
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .feature-icon { font-size: 28px; margin-bottom: 10px; }
+    .feature-title { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .feature-desc { font-size: 12px; color: #888; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      border-top: 1px solid #1e1e3a;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="hero-icon">🛡️</span>
+    <div class="hero-badge">Manifest V3 · No Build Tools · 100% Standalone</div>
+    <h1><span class="gradient-text">Privacy Shield</span></h1>
+    <p>A powerful browser extension that blocks tracking scripts, shows real-time analytics,
+       and puts you in full control of your online privacy — across Chrome, Firefox, Brave, and Edge.</p>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Download Grid -->
+  <div class="section">
+    <div class="download-grid">
+      <div class="browser-card">
+        <div class="browser-icon">🟡</div>
+        <div class="browser-name">Chrome</div>
+        <div class="browser-compat">✅ MV3 Supported</div>
+        <button class="btn-download" onclick="downloadExtension('chrome')">Download for Chrome</button>
+      </div>
+      <div class="browser-card">
+        <div class="browser-icon">🦊</div>
+        <div class="browser-name">Firefox</div>
+        <div class="browser-compat">✅ MV3 Supported</div>
+        <button class="btn-download" onclick="downloadExtension('firefox')">Download for Firefox</button>
+      </div>
+      <div class="browser-card">
+        <div class="browser-icon">🦁</div>
+        <div class="browser-name">Brave</div>
+        <div class="browser-compat">✅ Chromium-based</div>
+        <button class="btn-download" onclick="downloadExtension('brave')">Download for Brave</button>
+      </div>
+      <div class="browser-card">
+        <div class="browser-icon">🔵</div>
+        <div class="browser-name">Edge</div>
+        <div class="browser-compat">✅ Chromium-based</div>
+        <button class="btn-download" onclick="downloadExtension('edge')">Download for Edge</button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Manual Install Steps -->
+  <div class="section">
+    <h2 class="steps-title">📦 Manual Installation Steps</h2>
+    <ol class="step-list">
+      <li class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Download the Extension</strong>
+          <p>Click the download button above for your browser, or clone the repository.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Extract the ZIP File</strong>
+          <p>Unzip the downloaded file to a permanent folder on your computer.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Open Extensions Page</strong>
+          <p>
+            Chrome / Brave / Edge: <code>chrome://extensions</code> &nbsp;|&nbsp;
+            Firefox: <code>about:debugging#/runtime/this-firefox</code>
+          </p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Enable Developer Mode</strong>
+          <p>Toggle "Developer mode" in the top-right corner (Chrome/Brave/Edge).</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <strong>Load the Extension</strong>
+          <p>Click <strong>"Load unpacked"</strong> and select the folder containing <code>manifest.json</code>.</p>
+        </div>
+      </li>
+      <li class="step-item">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <strong>Start Browsing Privately</strong>
+          <p>The 🛡️ badge in your toolbar counts blocked trackers. Visit the popup for stats!</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <hr class="divider" />
+
+  <!-- Features -->
+  <div class="section">
+    <h2 class="features-title">✨ Features</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚫</div>
+        <div class="feature-title">Block 100+ Trackers</div>
+        <div class="feature-desc">Blocks analytics, advertising, social, fingerprinting, and cryptomining scripts automatically.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Real-time Analytics</div>
+        <div class="feature-desc">Full dashboard showing per-day timeline, top trackers, and category breakdown.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔢</div>
+        <div class="feature-title">Badge Counter</div>
+        <div class="feature-desc">Toolbar badge shows the number of trackers blocked on the current page.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚙️</div>
+        <div class="feature-title">Whitelist / Blacklist</div>
+        <div class="feature-desc">Fine-grained control. Allow trusted domains or block additional trackers.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔑</div>
+        <div class="feature-title">JWT Authentication</div>
+        <div class="feature-desc">Optional user account with JWT tokens for syncing preferences.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <div class="feature-title">Multi-Browser</div>
+        <div class="feature-desc">Fully compatible with Chrome, Firefox, Brave, and Edge via Manifest V3.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Privacy Shield v1.0.0 — MIT License
+  </footer>
+
+  <script>
+    const BROWSER_INSTRUCTIONS = {
+      chrome:  "Chrome:\n1. Go to chrome://extensions\n2. Enable Developer Mode\n3. Click 'Load unpacked'\n4. Select the extension folder",
+      firefox: "Firefox:\n1. Go to about:debugging#/runtime/this-firefox\n2. Click 'Load Temporary Add-on'\n3. Select the manifest.json file",
+      brave:   "Brave (Chromium):\n1. Go to brave://extensions\n2. Enable Developer Mode\n3. Click 'Load unpacked'\n4. Select the extension folder",
+      edge:    "Edge (Chromium):\n1. Go to edge://extensions\n2. Enable Developer Mode\n3. Click 'Load unpacked'\n4. Select the extension folder"
+    };
+
+    function downloadExtension(browser) {
+      alert("📦 Install Instructions for " + browser.charAt(0).toUpperCase() + browser.slice(1) + ":\n\n" +
+        BROWSER_INSTRUCTIONS[browser] + "\n\nDownload the source from GitHub, extract, and load as an unpacked extension.");
+    }
+  </script>
+</body>
+</html>
