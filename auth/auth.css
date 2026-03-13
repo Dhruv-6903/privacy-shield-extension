@@ -1,0 +1,152 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #0b0b18;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  color: #dde1f0;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ── Logo ── */
+.logo-block {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon { font-size: 30px; }
+
+.logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Card ── */
+.card {
+  width: 100%;
+  background: #0f0f22;
+  border: 1px solid #1e1e3a;
+  border-radius: 16px;
+  padding: 28px 24px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #fff;
+}
+
+/* ── Form ── */
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  background: #1a1a35;
+  border: 1px solid #3a3a6a;
+  border-radius: 8px;
+  color: #dde1f0;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus { border-color: #7b2ff7; }
+
+/* ── Messages ── */
+.msg {
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.msg.success { background: #6bcb7722; border: 1px solid #6bcb77; color: #6bcb77; }
+.msg.error   { background: #e74c3c22; border: 1px solid #e74c3c; color: #e74c3c; }
+.msg.hidden  { display: none; }
+
+/* ── Buttons ── */
+.btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  margin-bottom: 14px;
+}
+
+.btn:hover { opacity: 0.88; }
+
+.btn-primary {
+  background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  color: #fff;
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid #3a3a6a;
+  color: #aaa;
+}
+
+/* ── Switch Link ── */
+.switch-link {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+.switch-link a { color: #7b2ff7; text-decoration: none; }
+.switch-link a:hover { color: #00d4ff; }
+
+/* ── Profile ── */
+.welcome-user {
+  font-size: 22px;
+  font-weight: 700;
+  color: #00d4ff;
+  margin-bottom: 10px;
+}
+
+.sync-status {
+  font-size: 12px;
+  color: #6bcb77;
+  margin-bottom: 20px;
+}
+
+.hidden { display: none; }

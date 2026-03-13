@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Shield – Account</title>
+  <link rel="stylesheet" href="auth.css" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="logo-block">
+      <span class="logo-icon">🛡️</span>
+      <span class="logo-text">Privacy Shield</span>
+    </div>
+
+    <!-- Login Card -->
+    <div class="card" id="loginCard">
+      <h2 class="card-title">Sign In</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="your_username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+      </div>
+      <div class="msg hidden" id="loginMsg"></div>
+      <button class="btn btn-primary" id="btnSignIn">Sign In</button>
+      <p class="switch-link">Don't have an account? <a href="#" id="goRegister">Register</a></p>
+    </div>
+
+    <!-- Register Card -->
+    <div class="card hidden" id="registerCard">
+      <h2 class="card-title">Create Account</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="regUsername" placeholder="your_username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Min 6 characters" />
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input type="password" id="regConfirm" placeholder="Repeat password" />
+      </div>
+      <div class="msg hidden" id="registerMsg"></div>
+      <button class="btn btn-primary" id="btnRegister">Register</button>
+      <p class="switch-link">Already have an account? <a href="#" id="goLogin">Sign In</a></p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="card hidden" id="profileCard">
+      <h2 class="card-title">👋 Welcome</h2>
+      <p class="welcome-user" id="profileUser">user</p>
+      <p class="sync-status">✅ Settings synced to local storage</p>
+      <button class="btn btn-outline" id="btnSignOut">Sign Out</button>
+    </div>
+  </div>
+
+  <script src="../utils/jwt.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

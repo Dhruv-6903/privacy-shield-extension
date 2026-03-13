@@ -1,0 +1,359 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  background: #0b0b18;
+  color: #dde1f0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+}
+
+body {
+  display: flex;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #0f0f22;
+  border-right: 1px solid #1e1e3a;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 20px 18px;
+  border-bottom: 1px solid #1e1e3a;
+}
+
+.logo-icon { font-size: 24px; }
+
+.logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 14px 0;
+}
+
+.nav-item {
+  display: block;
+  padding: 11px 20px;
+  color: #889;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover { background: #15152a; color: #ccd; }
+
+.nav-item.active {
+  background: #15152a;
+  color: #00d4ff;
+  border-left-color: #00d4ff;
+}
+
+.sidebar-footer {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid #1e1e3a;
+}
+
+.sidebar-btn {
+  padding: 9px 14px;
+  border: 1px solid #3a3a6a;
+  border-radius: 8px;
+  background: #1a1a35;
+  color: #aaa;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.sidebar-btn:hover { background: #24243d; }
+
+.sidebar-btn.danger { border-color: #e74c3c44; color: #e74c3c; }
+.sidebar-btn.danger:hover { background: #e74c3c22; }
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  padding: 28px 32px;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+.section { display: none; }
+.section.active { display: block; }
+
+.section-heading {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+  background: linear-gradient(90deg, #00d4ff, #7b2ff7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Stat Cards ── */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.sc-value {
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.sc-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 4px;
+}
+
+.grad-blue   { background: linear-gradient(135deg, #0072ff, #00c6ff); }
+.grad-purple { background: linear-gradient(135deg, #7b2ff7, #b354ff); }
+.grad-teal   { background: linear-gradient(135deg, #11998e, #38ef7d); }
+.grad-pink   { background: linear-gradient(135deg, #f7374f, #ff8a5c); }
+
+/* ── Chart Card ── */
+.chart-card {
+  background: #0f0f22;
+  border: 1px solid #1e1e3a;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.chart-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #7b2ff7;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 16px;
+}
+
+/* ── Bar Chart (14 days) ── */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 100px;
+}
+
+.bar-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar-fill {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #7b2ff7, #00d4ff);
+  min-height: 2px;
+  transition: height 0.5s;
+}
+
+.bar-label {
+  font-size: 9px;
+  color: #555;
+  white-space: nowrap;
+}
+
+/* ── Horizontal Bars (categories) ── */
+.h-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.h-bar-label {
+  width: 100px;
+  font-size: 12px;
+  color: #aaa;
+  text-align: right;
+}
+
+.h-bar-track {
+  flex: 1;
+  height: 10px;
+  background: #1e1e3a;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.h-bar-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.5s;
+}
+
+.fill-analytics      { background: #00d4ff; }
+.fill-advertising    { background: #7b2ff7; }
+.fill-social         { background: #ff6b6b; }
+.fill-fingerprinting { background: #ffd93d; }
+.fill-cryptomining   { background: #6bcb77; }
+
+.h-bar-count {
+  width: 36px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ddd;
+}
+
+/* ── Table ── */
+.table-wrap {
+  overflow-x: auto;
+}
+
+.tracker-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.tracker-table th {
+  text-align: left;
+  padding: 10px 14px;
+  background: #0f0f22;
+  color: #7b2ff7;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid #1e1e3a;
+}
+
+.tracker-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #111128;
+  color: #ccc;
+}
+
+.tracker-table tr:hover td { background: #0f0f22; }
+
+.rank-cell { font-weight: 700; color: #7b2ff7; }
+
+.domain-cell { font-family: monospace; color: #00d4ff; }
+
+.table-bar {
+  height: 6px;
+  background: linear-gradient(90deg, #7b2ff7, #00d4ff);
+  border-radius: 3px;
+}
+
+/* ── Timeline ── */
+.timeline-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tl-date {
+  width: 90px;
+  font-size: 12px;
+  color: #888;
+  flex-shrink: 0;
+}
+
+.tl-bar-track {
+  flex: 1;
+  height: 14px;
+  background: #1e1e3a;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.tl-bar-fill {
+  height: 100%;
+  border-radius: 7px;
+  background: linear-gradient(90deg, #7b2ff7, #00d4ff);
+}
+
+.tl-count {
+  width: 40px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ddd;
+  text-align: right;
+}
+
+/* ── Category Detail Grid ── */
+.cat-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.cat-detail-card {
+  background: #0f0f22;
+  border: 1px solid #1e1e3a;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.cdc-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-bottom: 8px;
+}
+
+.cdc-count {
+  font-size: 32px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.cdc-pct {
+  font-size: 12px;
+  color: #777;
+  margin-top: 4px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .sidebar { display: none; }
+  .main { padding: 16px; }
+}
